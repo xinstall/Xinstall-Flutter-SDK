@@ -22,6 +22,6 @@
 * Android、iOS 原生SDK 升级到1.7.6
 * 网络安全
 
-## 1.8.1
+## 1.8.0
 * Android 原生SDK 升级到1.8.1，iOS 原生SDK 升级到1.7.9
 * iOS 静态库改为 xcframework 本地引用
