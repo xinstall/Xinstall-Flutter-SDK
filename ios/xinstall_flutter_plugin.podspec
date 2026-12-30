@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'xinstall_flutter_plugin'
-  s.version          = '1.7.6'
+  s.version          = '1.8.1'
   s.summary          = 'Xinstall Flutter plugin.'
   s.description      = <<-DESC
   Xinstall Flutter plugin example.
@@ -17,7 +17,7 @@ Pod::Spec.new do |s|
   s.public_header_files = 'Classes/**/*.h'
   s.dependency 'Flutter'
 #  s.dependency 'XinstallSDK'
-  s.vendored_libraries = 'Classes/**/libXinstallSDK.a'
+  s.vendored_frameworks = 'libXinstallSDK.xcframework'
 
   s.ios.deployment_target = '12.0'
 

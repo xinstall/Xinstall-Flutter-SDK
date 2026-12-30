@@ -1,4 +1,4 @@
-//  1.7.6
+//  1.7.9
 //  XinstallSDK.h
 //  XinstallSDK
 //

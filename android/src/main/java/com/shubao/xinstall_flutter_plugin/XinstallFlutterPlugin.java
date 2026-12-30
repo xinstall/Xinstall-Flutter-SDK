@@ -274,13 +274,6 @@ public class XinstallFlutterPlugin
             }
         }
 
-        if (call.hasArgument("serial")) {
-            String serial = call.argument("serial");
-            if (serial instanceof String) {
-                configuration.serial(serial);
-            }
-        }
-
         if (call.hasArgument("canClip")) {
             canClip = call.argument("canClip");
         }
@@ -293,33 +286,13 @@ public class XinstallFlutterPlugin
             }
         }
 
-        boolean isNeedDealPermission = true;
-        if (call.hasArgument("isPermission")) {
-            isNeedDealPermission = call.argument("isPermission");
+        XInstall.init(getActivity(), configuration);
+
+        xinitialized();
+        if (channel != null) {
+            channel.invokeMethod("onPermissionBackNotification", call.arguments);
         }
-
-        if (isNeedDealPermission) {
-            XInstall.initWithPermission(getActivity(), configuration, new Runnable() {
-                @Override
-                public void run() {
-
-                    xinitialized();
-                    if (channel != null) {
-                        channel.invokeMethod("onPermissionBackNotification", call.arguments);
-                    }
-                    result.success("initWithAd success");
-                }
-            });
-        } else {
-            XInstall.initWithPermission(getActivity(), configuration);
-
-            xinitialized();
-            if (channel != null) {
-                channel.invokeMethod("onPermissionBackNotification", call.arguments);
-
-            }
-            result.success("initWithAd success");
-        }
+        result.success("initWithAd success");
     }
 
     private void resultWithPermission(final MethodCall call, final Result result) {
@@ -351,19 +324,8 @@ public class XinstallFlutterPlugin
     }
 
     private void resultWithPermissionInMain(final MethodCall call, final Result result) {
-        boolean isSuccess = false;
-        if (call.hasArgument("isSuccess")) {
-            isSuccess = true;
-        }
-        String[] strs = new String[] {};
-
-        if (isSuccess) {
-            int[] ints = new int[] { 0 };
-            XInstall.onRequestPermissionsResult(1111, strs, ints);
-        } else {
-            int[] ints = new int[] {};
-            XInstall.onRequestPermissionsResult(1111, strs, ints);
-        }
+        // 新版 SDK 已移除权限回调，无需处理
+        System.out.println("resultWithPermission: no longer required by SDK");
     }
 
     private void initWithConfigureInMain(final MethodCall call, final Result result) {
@@ -379,14 +341,6 @@ public class XinstallFlutterPlugin
             if (androidId instanceof String) {
                 configuration.androidId(androidId);
                 System.out.println("Xinstall:initWithConfig:androidId " + androidId);
-            }
-        }
-
-        if (call.hasArgument("serial")) {
-            String serial = call.argument("serial");
-            if (serial instanceof String) {
-                configuration.serial(serial);
-                System.out.println("Xinstall:initWithConfig:serial: " + serial);
             }
         }
 
